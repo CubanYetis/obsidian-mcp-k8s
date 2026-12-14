@@ -40,6 +40,7 @@ The cluster repo's `credentials.env` needs these keys (see
 | `TUNNEL_TOKEN` | Cloudflare Zero Trust → Networks → Tunnels → your tunnel |
 | `VAULT_MCP_ALLOWED_HOSTS` | Public hostname from the tunnel route below. Not secret, just per-site |
 | `VAULT_MCP_PUBLIC_URL` | `https://` + that same hostname |
+| `FILE_TYPES` | Optional. `image,audio,video,pdf,unsupported` to sync everything, not just markdown. Unset = `ob` defaults |
 
 ## Builds
 

@@ -25,6 +25,11 @@ spec:
             - name: VAULT_NAME
               valueFrom:
                 secretKeyRef: {name: obsidian-mcp, key: VAULT_NAME}
+            # Extra file types to sync, e.g. "image,audio,video,pdf,unsupported".
+            # Optional: absent from the secret => ob defaults (markdown only).
+            - name: FILE_TYPES
+              valueFrom:
+                secretKeyRef: {name: obsidian-mcp, key: FILE_TYPES, optional: true}
             # Uncomment if the vault has E2E encryption:
             # - name: VAULT_PASSWORD
             #   valueFrom:
