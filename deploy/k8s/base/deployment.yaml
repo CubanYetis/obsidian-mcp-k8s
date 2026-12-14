@@ -46,7 +46,7 @@ spec:
               drop: [ALL]
               add: [SETUID, SETGID, CHOWN, DAC_OVERRIDE, FOWNER, KILL]
         - name: web-mcp
-          image: ghcr.io/cubanyetis/obsidian-mcp-k8s   # built by skaffold from ./obsidian-web-mcp
+          image: ghcr.io/cubanyetis/obsidian-mcp-k8s:dev   # built by skaffold from ./obsidian-web-mcp
           env:
             - {name: VAULT_PATH, value: /vault}
             # VAULT_MCP_HOST/PORT stay at defaults (127.0.0.1:8420): cloudflared
@@ -54,6 +54,14 @@ spec:
             - name: VAULT_MCP_TOKEN
               valueFrom:
                 secretKeyRef: {name: obsidian-mcp, key: VAULT_MCP_TOKEN}
+            # Not secrets, but per-site values: keep them in the (gitignored)
+            # secret.yaml alongside everything else site-specific.
+            - name: VAULT_MCP_ALLOWED_HOSTS
+              valueFrom:
+                secretKeyRef: {name: obsidian-mcp, key: VAULT_MCP_ALLOWED_HOSTS}
+            - name: VAULT_MCP_PUBLIC_URL
+              valueFrom:
+                secretKeyRef: {name: obsidian-mcp, key: VAULT_MCP_PUBLIC_URL}
             - name: VAULT_OAUTH_PASSWORD
               valueFrom:
                 secretKeyRef: {name: obsidian-mcp, key: VAULT_OAUTH_PASSWORD}

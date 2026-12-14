@@ -27,7 +27,7 @@ build:
 
 manifests:
   kustomize:
-    paths: ["."]
+    paths: ["deploy/k8s/base"]
 
 deploy:
   kubectl: {}
